@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>负责任的人工智能 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="AI 不只是技术问题：公平、隐私、可解释性与安全治理。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="active">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 12 讲</div>
+        <h1>负责任的人工智能</h1>
+        <div class="tags"><span class="tag">AI伦理</span><span class="tag">公平性</span><span class="tag">隐私</span><span class="tag">可解释性</span><span class="tag">AI安全</span></div>
+      </header>
+      <p>当 AI 进入医疗、金融、司法、招聘等高风险领域时，“技术是否可行”之外，“是否公平、安全、可信任”变得同样重要。负责任的人工智能（Responsible AI）讨论的正是这些问题。</p>
+
+<h2 id="公平与偏见">公平与偏见</h2>
+<p>模型会从数据中学习到偏见：如果训练数据里某些群体被系统性低估，模型也会“继承”这种偏差。例如招聘模型可能因为历史数据而偏向某一性别。公平性没有单一标准，需要在不同群体之间权衡，并持续审计。</p>
+
+<h2 id="隐私保护">隐私保护</h2>
+<p>训练大模型需要海量数据，其中可能包含个人信息。保护隐私的技术手段包括：</p>
+<ul>
+  <li><strong>数据脱敏与匿名化：</strong>去除或模糊身份信息。</li>
+  <li><strong>联邦学习：</strong>数据不出本地，只共享模型更新。</li>
+  <li><strong>差分隐私：</strong>在结果中注入受控噪声，降低个体被识别的风险。</li>
+</ul>
+
+<h2 id="可解释性">可解释性</h2>
+<p>深度学习常被批评为“黑箱”。可解释性方法试图回答“模型为什么这么判断”：特征重要性、局部解释（如 LIME、SHAP）、注意力可视化等。在高风险决策中，可解释性直接关系到信任与合规。</p>
+
+<h2 id="安全与鲁棒性">安全与鲁棒性</h2>
+<p>AI 系统可能被对抗样本欺骗（给图像加一点人眼难察的噪声就让模型判错），也可能被恶意利用生成深度伪造内容。安全研究关注模型的鲁棒性、红队测试、以及对滥用行为的检测与防范。</p>
+
+<h2 id="治理与法规">治理与法规</h2>
+<p>全球范围内，AI 相关的法规与治理框架正在快速形成，强调风险分级、透明度、可追溯与人类监督。对从业者而言，负责任地使用 AI 既是伦理要求，也正在成为合规要求。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>“公平”为什么很难被唯一定义？不同利益相关者的诉求可能如何冲突？</li>
+    <li>可解释性和模型性能之间一定是对立的吗？</li>
+    <li>如果你负责一个面向公众的 AI 产品上线，你会优先做哪些安全审查？</li>
+  </ol>
+</div>
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch11-engineering.html"><span>上一讲</span>AI 应用工程实践</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

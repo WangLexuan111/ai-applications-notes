@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程导论：认识人工智能 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="什么是人工智能，它的发展脉络、主流范式与典型应用领域。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="active">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 01 讲</div>
+        <h1>课程导论：认识人工智能</h1>
+        <div class="tags"><span class="tag">人工智能</span><span class="tag">发展历程</span><span class="tag">弱人工智能</span><span class="tag">AGI</span></div>
+      </header>
+      <p>人工智能（Artificial Intelligence, AI）是研究如何让机器表现出“智能行为”的学科。这里的“智能”并没有一个唯一的定义，通常包括感知、学习、推理、决策、规划与自然交流等能力。本课程关注的是“人工智能的应用”——即如何把 AI 技术落到具体问题上，而不仅仅是停留在理论。</p>
+
+<h2 id="一个被反复讨论的定义">一个被反复讨论的定义</h2>
+<p>学术界习惯从“像人一样思考 / 行动”和“理性地思考 / 行动”两个维度来界定 AI。今天工程界更常用的说法是：让计算机从数据或环境中学习，并完成过去需要人类智能才能完成的任务。定义虽然模糊，但它的边界在快速扩张。</p>
+
+<h2 id="发展历程的几个关键节点">发展历程的几个关键节点</h2>
+<ul>
+  <li><strong>1956 年</strong>：达特茅斯会议，“人工智能”一词正式提出，被视作学科起点。</li>
+  <li><strong>1950s–1980s</strong>：符号主义与专家系统盛行，靠人工编写规则解决推理问题。</li>
+  <li><strong>1980s–1990s</strong>：机器学习兴起，强调“从数据中学习”而非手工写规则。</li>
+  <li><strong>2012 年</strong>：AlexNet 在 ImageNet 上大胜，深度学习进入爆发期。</li>
+  <li><strong>2017 年</strong>：Transformer 提出，为后续大语言模型奠定基础。</li>
+  <li><strong>2020s</strong>：大模型与生成式 AI 走向成熟，AI 从“感知”迈向“生成与交互”。</li>
+</ul>
+
+<h2 id="弱人工智能-强人工智能与通用人工智能">弱人工智能、强人工智能与通用人工智能</h2>
+<p>我们现在接触到的几乎都是“弱人工智能（Narrow AI）”：在特定任务上表现出色，但没有通用能力。例如人脸识别、机器翻译、围棋程序都属于这一类。“强人工智能”指能像人类一样完成任意智力任务；“通用人工智能（AGI）”是这一目标的更强表述。是否能够、以及何时到达 AGI，仍是开放问题。</p>
+
+<h2 id="三大研究范式">三大研究范式</h2>
+<ul>
+  <li><strong>符号主义：</strong>把知识表示为符号与逻辑规则，擅长推理，难以处理模糊与噪声。</li>
+  <li><strong>连接主义：</strong>用神经网络从数据中学习，是当前深度学习的主流。</li>
+  <li><strong>行为主义：</strong>强调智能来自与环境的交互，对应强化学习。</li>
+</ul>
+
+<h2 id="典型应用领域">典型应用领域</h2>
+<table>
+  <tr><th>领域</th><th>典型任务</th><th>代表技术</th></tr>
+  <tr><td>计算机视觉</td><td>图像分类、目标检测、人脸识别</td><td>CNN、Vision Transformer</td></tr>
+  <tr><td>自然语言处理</td><td>翻译、问答、情感分析</td><td>Transformer、大语言模型</td></tr>
+  <tr><td>语音</td><td>语音识别、语音合成</td><td>RNN、CTC、端到端模型</td></tr>
+  <tr><td>推荐系统</td><td>个性化推荐、广告</td><td>协同过滤、深度学习</td></tr>
+  <tr><td>决策与控制</td><td>游戏、机器人、自动驾驶</td><td>强化学习</td></tr>
+</table>
+
+<h2 id="这门课程在学什么">这门课程在学什么</h2>
+<p>“人工智能应用”的重点不是推导公式，而是建立从“问题”到“可用系统”的完整认知：数据从哪里来、该选什么模型、如何训练与评估、如何部署上线、以及如何负责任地使用 AI。后面的专题将沿着这条主线展开。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>“弱人工智能”和“通用人工智能”的界限在哪里？请举例说明一个看似智能、实则只会单一任务的产品。</li>
+    <li>为什么深度学习在 2012 年前后才爆发，而不是更早？除了算法，还有哪些条件成熟了？</li>
+    <li>如果让你用 AI 解决一个身边的问题，你会如何判断它是否“值得”用 AI？</li>
+  </ol>
+</div>
+
+
+      
+      <nav class="prev-next"><a class="pn next" href="../notes/ch02-machine-learning.html"><span>下一讲</span>机器学习基础</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

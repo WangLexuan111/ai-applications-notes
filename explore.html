@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自由探索 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="围绕课程内容的动手实验与延伸探索方向。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="questions.html" class="">❓ 问题与思考</a>
+<a href="explore.html" class="active">🧭 自由探索</a>
+<a href="about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="page">
+    <article class="article">
+      <header class="page-head"><h1>自由探索</h1></header>
+      <p>笔记之外，我更看重“动手”。下面是我给自己规划的几条探索路线，从入门到进阶，每条都可以独立完成，也大多有公开数据集和开源代码可以参考。</p>
+
+<h2 id="探索一-用传统机器学习复现鸢尾花分类">探索一：用传统机器学习复现鸢尾花分类</h2>
+<p><strong>目标：</strong>理解“数据 → 特征 → 训练 → 评估”的完整流程。</p>
+<ul>
+  <li>使用 scikit-learn 自带的 Iris 数据集。</li>
+  <li>分别尝试 KNN、决策树、逻辑回归，比较准确率。</li>
+  <li>画出决策边界与混淆矩阵，理解分类错误的来源。</li>
+  <li><strong>产出：</strong>一份带图表的实验记录。</li>
+</ul>
+
+<h2 id="探索二-手写数字识别-mnist">探索二：手写数字识别 MNIST</h2>
+<p><strong>目标：</strong>跑通第一个神经网络训练流程。</p>
+<ul>
+  <li>用 PyTorch 搭一个简单的多层感知机（MLP）。</li>
+  <li>观察损失函数下降曲线，尝试调整学习率、批次大小。</li>
+  <li>再把模型换成小型 CNN，对比精度提升。</li>
+  <li><strong>产出：</strong>可运行的训练脚本与两组精度对比。</li>
+</ul>
+
+<h2 id="探索三-复现一个简单的协同过滤推荐">探索三：复现一个简单的协同过滤推荐</h2>
+<p><strong>目标：</strong>理解“相似度”如何驱动推荐。</p>
+<ul>
+  <li>基于 MovieLens 小规模数据集。</li>
+  <li>实现基于用户的协同过滤，计算用户相似度（余弦/皮尔逊）。</li>
+  <li>对比基于物品的协同过滤，观察结果差异。</li>
+  <li><strong>产出：</strong>一个给出 Top-N 推荐的小工具。</li>
+</ul>
+
+<h2 id="探索四-搭建一个本地-rag-知识库">探索四：搭建一个本地 RAG 知识库</h2>
+<p><strong>目标：</strong>体验“检索 + 生成”如何减少幻觉。</p>
+<ul>
+  <li>准备一份小语料（例如课程笔记的 Markdown 文本）。</li>
+  <li>将文本切片、向量化（可用开源的 embedding 模型）。</li>
+  <li>接入一个大模型 API 或本地小模型，回答问题时先检索再生成。</li>
+  <li><strong>产出：</strong>一个能基于笔记回答问题的问答界面。</li>
+</ul>
+
+<h2 id="探索五-观察并缓解大模型的-幻觉">探索五：观察并缓解大模型的“幻觉”</h2>
+<p><strong>目标：</strong>建立对生成式模型局限性的直觉。</p>
+<ul>
+  <li>设计一组容易被模型“编造”事实的问题。</li>
+  <li>分别用直接回答、要求“给出依据”、思维链等策略测试。</li>
+  <li>对比加了检索后，答案准确率的变化。</li>
+  <li><strong>产出：</strong>一份幻觉案例对比与缓解策略小结。</li>
+</ul>
+
+<h2 id="探索六-模型部署初体验">探索六：模型部署初体验</h2>
+<p><strong>目标：</strong>把训练好的模型变成一个可调用的服务。</p>
+<ul>
+  <li>把 MNIST 或文本分类模型导出为 ONNX 格式。</li>
+  <li>用 FastAPI 包装成一个 HTTP 接口。</li>
+  <li>了解 ONNX Runtime / 量化等加速手段。</li>
+  <li><strong>产出：</strong>一个本地可调用的推理服务。</li>
+</ul>
+
+
+      
+      
+    </article>
+  </main>
+</div>
+<script src="js/search-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

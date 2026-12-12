@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工智能应用 · 学习笔记</title>
+<meta name="description" content="人工智能应用课程学习笔记、相关问题与自由探索，支持全文检索。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="index.html" class="active">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="questions.html" class="">❓ 问题与思考</a>
+<a href="explore.html" class="">🧭 自由探索</a>
+<a href="about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="home">
+    <article class="article">
+      
+      <section class="hero">
+  <h1>人工智能应用</h1>
+  <p class="subtitle">一份围绕“人工智能应用”课程整理的系统学习笔记：覆盖机器学习、深度学习、计算机视觉、自然语言处理、大语言模型、推荐系统、语音与强化学习等核心专题，并附上我在学习过程中提出的问题与自由探索方向。</p>
+  <input class="hero-search" type="text" placeholder="🔍 搜索笔记，试试：卷积 / 过拟合 / RAG / 强化学习" data-open-search>
+</section>
+
+<section>
+  <h2 id="怎么使用这份笔记">怎么使用这份笔记</h2>
+  <p>左侧目录按课程顺序排列了 12 个专题，建议按顺序阅读。也可以随时点击右上角（或按 <code>/</code> 键）打开全文检索，输入关键词即可在全部笔记、问题与探索内容中查找。每个专题末尾都附有“思考题”，带着问题去读会更有效。</p>
+  <ul>
+    <li><strong>课程笔记</strong>：12 个专题，梳理概念、原理与典型应用。</li>
+    <li><strong>问题与思考</strong>：汇总我在学习过程中提出并尝试回答的问题。</li>
+    <li><strong>自由探索</strong>：一些可以动手复现的小实验与延伸方向。</li>
+  </ul>
+</section>
+
+
+      <section class="topic-section"><h2>课程笔记目录</h2><div class="topic-grid"><a class="topic-card" href="notes/ch01-introduction.html">
+        <div class="topic-num">01</div>
+        <div class="topic-body">
+          <h3>课程导论：认识人工智能</h3>
+          <p>什么是人工智能，它的发展脉络、主流范式与典型应用领域。</p>
+          <div class="tags"><span class="tag">人工智能</span><span class="tag">发展历程</span><span class="tag">弱人工智能</span><span class="tag">AGI</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch02-machine-learning.html">
+        <div class="topic-num">02</div>
+        <div class="topic-body">
+          <h3>机器学习基础</h3>
+          <p>机器学习的基本概念、三大范式、数据划分与模型评估。</p>
+          <div class="tags"><span class="tag">机器学习</span><span class="tag">监督学习</span><span class="tag">无监督学习</span><span class="tag">过拟合</span><span class="tag">评估指标</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch03-deep-learning.html">
+        <div class="topic-num">03</div>
+        <div class="topic-body">
+          <h3>深度学习与神经网络</h3>
+          <p>从感知机到多层神经网络，理解前向传播、反向传播与训练过程。</p>
+          <div class="tags"><span class="tag">深度学习</span><span class="tag">神经网络</span><span class="tag">反向传播</span><span class="tag">激活函数</span><span class="tag">PyTorch</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch04-computer-vision.html">
+        <div class="topic-num">04</div>
+        <div class="topic-body">
+          <h3>计算机视觉：卷积神经网络</h3>
+          <p>卷积神经网络如何从图像中提取特征，以及分类、检测等典型任务。</p>
+          <div class="tags"><span class="tag">计算机视觉</span><span class="tag">CNN</span><span class="tag">卷积</span><span class="tag">图像分类</span><span class="tag">目标检测</span><span class="tag">迁移学习</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch05-sequence-models.html">
+        <div class="topic-num">05</div>
+        <div class="topic-body">
+          <h3>序列模型与注意力机制</h3>
+          <p>处理文本、语音等序列数据的循环网络与注意力机制。</p>
+          <div class="tags"><span class="tag">RNN</span><span class="tag">LSTM</span><span class="tag">Transformer</span><span class="tag">注意力机制</span><span class="tag">序列模型</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch06-nlp.html">
+        <div class="topic-num">06</div>
+        <div class="topic-body">
+          <h3>自然语言处理</h3>
+          <p>让机器理解人类语言：从分词、词向量到文本分类与预训练模型。</p>
+          <div class="tags"><span class="tag">自然语言处理</span><span class="tag">分词</span><span class="tag">词向量</span><span class="tag">文本分类</span><span class="tag">情感分析</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch07-llm.html">
+        <div class="topic-num">07</div>
+        <div class="topic-body">
+          <h3>大语言模型与生成式 AI</h3>
+          <p>大语言模型的原理、训练流程，以及提示工程、RAG 与智能体等应用方法。</p>
+          <div class="tags"><span class="tag">大语言模型</span><span class="tag">GPT</span><span class="tag">提示工程</span><span class="tag">RAG</span><span class="tag">智能体</span><span class="tag">生成式AI</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch08-recommendation.html">
+        <div class="topic-num">08</div>
+        <div class="topic-body">
+          <h3>推荐系统</h3>
+          <p>从协同过滤到深度学习推荐，理解“猜你喜欢”背后的原理。</p>
+          <div class="tags"><span class="tag">推荐系统</span><span class="tag">协同过滤</span><span class="tag">冷启动</span><span class="tag">信息茧房</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch09-speech.html">
+        <div class="topic-num">09</div>
+        <div class="topic-body">
+          <h3>语音识别与合成</h3>
+          <p>从声音到文字、从文字到声音：语音识别与语音合成的基本原理。</p>
+          <div class="tags"><span class="tag">语音识别</span><span class="tag">ASR</span><span class="tag">TTS</span><span class="tag">端到端</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch10-reinforcement-learning.html">
+        <div class="topic-num">10</div>
+        <div class="topic-body">
+          <h3>强化学习入门</h3>
+          <p>通过与环境交互和奖励信号学习决策：马尔可夫决策过程与 Q-learning。</p>
+          <div class="tags"><span class="tag">强化学习</span><span class="tag">Q-learning</span><span class="tag">DQN</span><span class="tag">马尔可夫决策过程</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch11-engineering.html">
+        <div class="topic-num">11</div>
+        <div class="topic-body">
+          <h3>AI 应用工程实践</h3>
+          <p>从问题定义到模型上线：AI 应用的完整工程流程与部署方法。</p>
+          <div class="tags"><span class="tag">工程实践</span><span class="tag">模型部署</span><span class="tag">PyTorch</span><span class="tag">MLOps</span><span class="tag">ONNX</span></div>
+        </div>
+      </a><a class="topic-card" href="notes/ch12-responsible-ai.html">
+        <div class="topic-num">12</div>
+        <div class="topic-body">
+          <h3>负责任的人工智能</h3>
+          <p>AI 不只是技术问题：公平、隐私、可解释性与安全治理。</p>
+          <div class="tags"><span class="tag">AI伦理</span><span class="tag">公平性</span><span class="tag">隐私</span><span class="tag">可解释性</span><span class="tag">AI安全</span></div>
+        </div>
+      </a></div></section>
+      
+    </article>
+  </main>
+</div>
+<script src="js/search-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

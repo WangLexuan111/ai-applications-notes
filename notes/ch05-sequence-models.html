@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>序列模型与注意力机制 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="处理文本、语音等序列数据的循环网络与注意力机制。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="active">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 05 讲</div>
+        <h1>序列模型与注意力机制</h1>
+        <div class="tags"><span class="tag">RNN</span><span class="tag">LSTM</span><span class="tag">Transformer</span><span class="tag">注意力机制</span><span class="tag">序列模型</span></div>
+      </header>
+      <p>很多数据是“序列”的：文本是一个个词的序列，语音是一帧帧信号的序列。序列模型要解决的问题是：如何让网络记住前后文、理解顺序信息。</p>
+
+<h2 id="循环神经网络-rnn">循环神经网络（RNN）</h2>
+<p>RNN 的核心思想是<strong>循环</strong>：当前时刻的隐藏状态既依赖当前输入，也依赖上一时刻的隐藏状态，从而把历史信息“传递”下去。但普通 RNN 在长序列上容易出现<strong>梯度消失/爆炸</strong>，难以捕捉相隔很远的信息。</p>
+
+<h2 id="lstm-用门控记忆长期信息">LSTM：用门控记忆长期信息</h2>
+<p>长短期记忆网络（LSTM）通过“门”结构决定哪些信息要记住、哪些要遗忘：</p>
+<ul>
+  <li><strong>遗忘门：</strong>决定丢弃多少旧信息。</li>
+  <li><strong>输入门：</strong>决定写入多少新信息。</li>
+  <li><strong>输出门：</strong>决定当前状态对外输出多少。</li>
+</ul>
+<p>这种设计缓解了长距离依赖问题，让 LSTM 在机器翻译、语音识别等任务中一度成为标配。</p>
+
+<h2 id="transformer-与自注意力">Transformer 与自注意力</h2>
+<p>Transformer（2017）彻底改变了序列建模的格局。它不再按顺序逐步处理，而是用<strong>自注意力机制</strong>让序列中任意两个位置直接建立联系：对每个词，计算它与其它所有词的相关度，再据此加权聚合信息。</p>
+<ul>
+  <li><strong>自注意力：</strong>每个位置都能“看到”整个序列，长距离依赖不再是问题。</li>
+  <li><strong>多头注意力：</strong>用多组注意力并行捕捉不同角度的关系。</li>
+  <li><strong>位置编码：</strong>因为注意力本身不感知顺序，需要额外注入位置信息。</li>
+</ul>
+<p>Transformer 的可并行性让它能在大规模数据上高效训练，是今天几乎所有大语言模型的基础架构。</p>
+
+<h2 id="为什么-transformer-能取代-rnn">为什么 Transformer 能取代 RNN</h2>
+<p>关键有三点：并行计算效率高、对长距离依赖建模更好、易于扩展到海量参数与数据。RNN/LSTM 依然有价值，但在大规模场景下已逐步让位于 Transformer。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>RNN 的“循环”和 LSTM 的“门”分别解决什么问题？</li>
+    <li>自注意力机制为什么需要“位置编码”？</li>
+    <li>如果序列非常长（比如一本书），Transformer 会遇到什么新挑战？</li>
+  </ol>
+</div>
+
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch04-computer-vision.html"><span>上一讲</span>计算机视觉：卷积神经网络</a><a class="pn next" href="../notes/ch06-nlp.html"><span>下一讲</span>自然语言处理</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

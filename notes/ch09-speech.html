@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语音识别与合成 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="从声音到文字、从文字到声音：语音识别与语音合成的基本原理。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="active">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 09 讲</div>
+        <h1>语音识别与合成</h1>
+        <div class="tags"><span class="tag">语音识别</span><span class="tag">ASR</span><span class="tag">TTS</span><span class="tag">端到端</span></div>
+      </header>
+      <p>语音是人与机器交互最自然的方式之一。语音领域的两大核心任务是<strong>语音识别（ASR）</strong>——把声音转成文字，和<strong>语音合成（TTS）</strong>——把文字转成声音。</p>
+
+<h2 id="语音识别-从声波到文字">语音识别：从声波到文字</h2>
+<p>语音识别的输入是一段音频信号。通常先把音频分帧、提取声学特征（如 MFCC 或频谱特征），再把特征序列映射为文字序列。</p>
+<p>传统方法把问题拆成三块：</p>
+<ul>
+  <li><strong>声学模型：</strong>把声音映射到发音单元（音素）。</li>
+  <li><strong>发音词典：</strong>音素如何组成词。</li>
+  <li><strong>语言模型：</strong>哪些词序列更合理。</li>
+</ul>
+
+<h2 id="端到端语音识别">端到端语音识别</h2>
+<p>现代系统更多采用<strong>端到端</strong>方法，直接用神经网络把音频序列映射为文本，省去了复杂的中间模块。常见方案包括基于注意力机制的编码器-解码器模型，以及 CTC 损失等序列对齐技术。</p>
+
+<h2 id="语音合成-从文字到声音">语音合成：从文字到声音</h2>
+<p>TTS 需要先对文本做前端处理（分词、注音、韵律预测），再生成声学特征，最后用声码器合成波形。近年来，基于深度学习的端到端 TTS（如 Tacotron、FastSpeech）和声码器（如 WaveNet）大幅提升了合成的自然度，几乎听不出“机器味”。</p>
+
+<h2 id="典型应用">典型应用</h2>
+<ul>
+  <li>智能语音助手与语音输入法。</li>
+  <li>会议转写与字幕生成。</li>
+  <li>有声书、无障碍朗读与虚拟主播。</li>
+  <li>客服质检与语音交互机器人。</li>
+</ul>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>“声学模型 + 语言模型”的组合，分别弥补了彼此的什么不足？</li>
+    <li>为什么语音识别在同音字上容易出错？语言模型能起到什么作用？</li>
+    <li>语音合成追求“自然度”和“清晰度”，两者可能在哪里冲突？</li>
+  </ol>
+</div>
+
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch08-recommendation.html"><span>上一讲</span>推荐系统</a><a class="pn next" href="../notes/ch10-reinforcement-learning.html"><span>下一讲</span>强化学习入门</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

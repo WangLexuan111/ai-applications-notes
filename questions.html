@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问题与思考 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="在学习人工智能应用课程过程中提出的问题与思考。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="questions.html" class="active">❓ 问题与思考</a>
+<a href="explore.html" class="">🧭 自由探索</a>
+<a href="about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="page">
+    <article class="article">
+      <header class="page-head"><h1>问题与思考</h1></header>
+      <p>学习不是单向接收，而是不断提问。下面是我在梳理课程内容时提出的问题，以及我对每个问题的初步思考。这些问题大多是“开放题”，没有唯一标准答案，欢迎带着它们回到笔记里寻找线索。</p>
+
+<h2 id="一-关于机器学习的基础问题">一、关于机器学习的基础问题</h2>
+<ol>
+  <li><strong>为什么模型在训练集上表现很好，一到测试集就变差？</strong><br>这是过拟合的典型表现：模型把训练数据里的噪声也“背”下来了。缓解思路包括增加数据、正则化（L1/L2、Dropout）、早停、交叉验证和简化模型。</li>
+  <li><strong>监督学习、无监督学习、强化学习，本质区别是什么？</strong><br>区别在于“反馈信号”：监督学习有带标签的答案，无监督学习没有标签、要自己发现结构，强化学习通过“奖励/惩罚”与环境交互来学习策略。</li>
+  <li><strong>特征工程为什么曾经被称为“核心竞争力”？</strong><br>传统机器学习中，模型能力有限，好坏很大程度上取决于喂给它什么样的特征；深度学习兴起后，很多特征可以由网络自动学习，特征工程的权重相对下降。</li>
+</ol>
+
+<h2 id="二-关于深度学习的问题">二、关于深度学习的问题</h2>
+<ol>
+  <li><strong>为什么神经网络需要激活函数？没有它会怎样？</strong><br>没有非线性激活函数时，多层网络可以合并成一次线性变换，表达能力退化成单层线性模型。激活函数引入非线性，让网络能拟合复杂函数。</li>
+  <li><strong>梯度消失和梯度爆炸是怎么发生的？</strong><br>反向传播逐层连乘梯度，当梯度小于 1 时会指数级缩小（消失），大于 1 时会指数级放大（爆炸）。深层网络、不当的初始化或激活函数（如 Sigmoid 饱和区）都容易触发。</li>
+  <li><strong>CNN 为什么特别适合图像？</strong><br>因为卷积具有“局部连接 + 权值共享 + 平移不变性”，既能抓住局部特征（边缘、纹理），又能大幅减少参数量，天然契合图像的空间结构。</li>
+</ol>
+
+<h2 id="三-关于自然语言处理与大模型的问题">三、关于自然语言处理与大模型的问题</h2>
+<ol>
+  <li><strong>Transformer 相比 RNN/LSTM 的核心优势是什么？</strong><br>自注意力机制让任意两个位置都能直接交互，并行计算效率高，也缓解了长距离依赖问题；RNN/LSTM 需要按顺序逐步处理，长序列更难并行、信息易衰减。</li>
+  <li><strong>大语言模型为什么有时会“一本正经地胡说八道”？</strong><br>这是“幻觉”现象：模型本质是在预测下一个词，生成的是概率上合理的文本而非经过验证的事实。可通过检索增强（RAG）、约束生成、引用来源等方式缓解。</li>
+  <li><strong>提示工程（Prompt Engineering）到底在“调”什么？</strong><br>在不改模型参数的前提下，通过设计输入的结构、示例（少样本）、角色设定、思维链等方式，引导模型生成更符合预期的输出。</li>
+</ol>
+
+<h2 id="四-关于应用与伦理的问题">四、关于应用与伦理的问题</h2>
+<ol>
+  <li><strong>推荐系统会不会让人陷入“信息茧房”？</strong><br>过度追求点击率会让推荐越来越窄，确实有这种风险。工程上常用多样性、探索-利用平衡、人工审核等手段来对冲。</li>
+  <li><strong>模型“可解释性”为什么重要？</strong><br>在医疗、金融、司法等高风险场景，人们需要理解模型为什么做出某个判断，才能建立信任、定位错误、满足合规要求。</li>
+  <li><strong>AI 会带来哪些伦理与安全问题？</strong><br>包括数据偏见、隐私泄露、深度伪造、自动化决策责任、就业冲击等，需要在技术之外引入治理、法规与伦理审查。</li>
+</ol>
+
+<div class="think-box">
+  <div class="think-title">💡 一个贯穿始终的元问题</div>
+  <p>“一个模型在某个任务上表现优秀，是否意味着它真正‘理解’了这个任务？”这个问题可以一路串起泛化、可解释性、幻觉、评测等几乎所有专题，值得反复思考。</p>
+</div>
+
+
+      
+      
+    </article>
+  </main>
+</div>
+<script src="js/search-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

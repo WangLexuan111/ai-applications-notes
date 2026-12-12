@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 应用工程实践 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="从问题定义到模型上线：AI 应用的完整工程流程与部署方法。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="active">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 11 讲</div>
+        <h1>AI 应用工程实践</h1>
+        <div class="tags"><span class="tag">工程实践</span><span class="tag">模型部署</span><span class="tag">PyTorch</span><span class="tag">MLOps</span><span class="tag">ONNX</span></div>
+      </header>
+      <p>一个 AI 应用要真正产生价值，不能止步于“模型训练出来了”。工程实践关注的是<strong>从问题到可用系统</strong>的完整闭环。</p>
+
+<h2 id="完整流程">完整流程</h2>
+<ol>
+  <li><strong>问题定义：</strong>把业务需求转化为可量化的 ML 任务与指标。</li>
+  <li><strong>数据准备：</strong>采集、清洗、标注、划分，数据质量往往比模型更重要。</li>
+  <li><strong>模型训练：</strong>选型、训练、调参、评估，必要时迭代。</li>
+  <li><strong>部署上线：</strong>把模型打包成服务或嵌入到产品中。</li>
+  <li><strong>监控迭代：</strong>持续观察线上表现，发现退化后重新训练。</li>
+</ol>
+
+<h2 id="主流框架">主流框架</h2>
+<ul>
+  <li><strong>PyTorch：</strong>动态计算图，易调试，研究社区活跃。</li>
+  <li><strong>TensorFlow / Keras：</strong>生态成熟，工业部署工具链完善。</li>
+</ul>
+<p>两者本质都是“定义模型 → 定义损失与优化器 → 训练循环”。框架之上还有 Hugging Face Transformers 等模型库，让复现先进模型变得简单。</p>
+
+<h2 id="训练中的工程细节">训练中的工程细节</h2>
+<ul>
+  <li>使用 GPU 加速，必要时用混合精度训练。</li>
+  <li>用验证集做早停，防止过拟合。</li>
+  <li>记录实验（超参数、指标、版本），保证可复现。</li>
+</ul>
+
+<h2 id="模型部署">模型部署</h2>
+<ul>
+  <li><strong>ONNX：</strong>跨框架的模型交换格式，便于把 PyTorch 模型转到其它推理引擎。</li>
+  <li><strong>TensorRT / ONNX Runtime：</strong>针对特定硬件做推理优化，降低延迟。</li>
+  <li><strong>推理服务：</strong>用 FastAPI、Triton 等把模型包装成 HTTP/gRPC 接口。</li>
+  <li><strong>量化与剪枝：</strong>压缩模型体积、提升推理速度。</li>
+</ul>
+
+<h2 id="mlops-思维">MLOps 思维</h2>
+<p>MLOps 把 DevOps 的理念引入机器学习：版本化数据与模型、自动化训练流水线、持续集成与持续部署、线上监控与回滚。它解决的是“模型如何在真实世界长期、稳定地运行”的问题。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>为什么说“数据质量往往比模型更重要”？请举例说明。</li>
+    <li>离线评估很好的模型，上线后效果却下降，可能有哪些原因？</li>
+    <li>ONNX 这种中间格式的价值是什么？</li>
+  </ol>
+</div>
+
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch10-reinforcement-learning.html"><span>上一讲</span>强化学习入门</a><a class="pn next" href="../notes/ch12-responsible-ai.html"><span>下一讲</span>负责任的人工智能</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

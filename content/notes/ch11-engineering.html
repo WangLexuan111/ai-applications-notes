@@ -1,0 +1,52 @@
+---
+title: AI 应用工程实践
+type: note
+order: 11
+tags: [工程实践, 模型部署, PyTorch, MLOps, ONNX]
+summary: 从问题定义到模型上线：AI 应用的完整工程流程与部署方法。
+---
+<p>一个 AI 应用要真正产生价值，不能止步于“模型训练出来了”。工程实践关注的是<strong>从问题到可用系统</strong>的完整闭环。</p>
+
+<h2>完整流程</h2>
+<ol>
+  <li><strong>问题定义：</strong>把业务需求转化为可量化的 ML 任务与指标。</li>
+  <li><strong>数据准备：</strong>采集、清洗、标注、划分，数据质量往往比模型更重要。</li>
+  <li><strong>模型训练：</strong>选型、训练、调参、评估，必要时迭代。</li>
+  <li><strong>部署上线：</strong>把模型打包成服务或嵌入到产品中。</li>
+  <li><strong>监控迭代：</strong>持续观察线上表现，发现退化后重新训练。</li>
+</ol>
+
+<h2>主流框架</h2>
+<ul>
+  <li><strong>PyTorch：</strong>动态计算图，易调试，研究社区活跃。</li>
+  <li><strong>TensorFlow / Keras：</strong>生态成熟，工业部署工具链完善。</li>
+</ul>
+<p>两者本质都是“定义模型 → 定义损失与优化器 → 训练循环”。框架之上还有 Hugging Face Transformers 等模型库，让复现先进模型变得简单。</p>
+
+<h2>训练中的工程细节</h2>
+<ul>
+  <li>使用 GPU 加速，必要时用混合精度训练。</li>
+  <li>用验证集做早停，防止过拟合。</li>
+  <li>记录实验（超参数、指标、版本），保证可复现。</li>
+</ul>
+
+<h2>模型部署</h2>
+<ul>
+  <li><strong>ONNX：</strong>跨框架的模型交换格式，便于把 PyTorch 模型转到其它推理引擎。</li>
+  <li><strong>TensorRT / ONNX Runtime：</strong>针对特定硬件做推理优化，降低延迟。</li>
+  <li><strong>推理服务：</strong>用 FastAPI、Triton 等把模型包装成 HTTP/gRPC 接口。</li>
+  <li><strong>量化与剪枝：</strong>压缩模型体积、提升推理速度。</li>
+</ul>
+
+<h2>MLOps 思维</h2>
+<p>MLOps 把 DevOps 的理念引入机器学习：版本化数据与模型、自动化训练流水线、持续集成与持续部署、线上监控与回滚。它解决的是“模型如何在真实世界长期、稳定地运行”的问题。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>为什么说“数据质量往往比模型更重要”？请举例说明。</li>
+    <li>离线评估很好的模型，上线后效果却下降，可能有哪些原因？</li>
+    <li>ONNX 这种中间格式的价值是什么？</li>
+  </ol>
+</div>
+

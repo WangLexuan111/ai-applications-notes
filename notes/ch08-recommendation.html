@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推荐系统 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="从协同过滤到深度学习推荐，理解“猜你喜欢”背后的原理。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="active">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 08 讲</div>
+        <h1>推荐系统</h1>
+        <div class="tags"><span class="tag">推荐系统</span><span class="tag">协同过滤</span><span class="tag">冷启动</span><span class="tag">信息茧房</span></div>
+      </header>
+      <p>推荐系统在电商、短视频、资讯等场景无处不在，它解决的是<strong>信息过载</strong>问题：从海量候选中，把用户可能感兴趣的内容找出来。</p>
+
+<h2 id="两类经典方法">两类经典方法</h2>
+<ul>
+  <li><strong>协同过滤：</strong>利用“用户-物品”的历史交互找相似性。又分为基于用户（找相似用户）和基于物品（找相似物品）两种。</li>
+  <li><strong>基于内容：</strong>利用物品自身属性（标题、标签、描述）与用户画像的匹配程度做推荐。</li>
+</ul>
+<p>协同过滤不需要理解内容本身，只依赖交互数据，因此通用性强；但新物品或新用户因缺乏历史数据会面临<strong>冷启动</strong>问题。</p>
+
+<h2 id="协同过滤怎么做">协同过滤怎么做</h2>
+<ol>
+  <li>构造“用户-物品”评分矩阵。</li>
+  <li>计算相似度（余弦相似度、皮尔逊相关系数等）。</li>
+  <li>用相似用户/物品的评分加权，预测未知评分。</li>
+  <li>取预测分最高的 Top-N 作为推荐。</li>
+</ol>
+<p>当用户和物品规模很大时，评分矩阵极其稀疏，直接计算成本高昂，这时会引入矩阵分解、近似最近邻检索等技术。</p>
+
+<h2 id="混合推荐与深度学习">混合推荐与深度学习</h2>
+<p>实际系统往往把多种方法混合使用，取长补短。深度学习则能学习用户与物品的稠密向量表示（Embedding），把协同过滤、内容特征、行为序列等融合进一个模型，处理复杂的非线性关系。</p>
+
+<h2 id="如何评估推荐系统">如何评估推荐系统</h2>
+<ul>
+  <li><strong>离线指标：</strong>精确率、召回率、命中率、NDCG 等。</li>
+  <li><strong>在线指标：</strong>点击率（CTR）、转化率、停留时长、留存率。</li>
+  <li><strong>业务指标：</strong>收入、多样性、长期用户满意度。</li>
+</ul>
+
+<h2 id="需要警惕的问题">需要警惕的问题</h2>
+<p>过度追求点击率的推荐可能让人陷入“信息茧房”，只看到同质内容。因此工程上需要引入多样性、探索与利用的平衡，以及内容安全与公平性约束。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>“冷启动”分别指什么场景？有哪些应对思路？</li>
+    <li>基于用户和基于物品的协同过滤，各自更适合什么数据规模？</li>
+    <li>为什么说推荐系统需要在“准确”和“多样”之间做权衡？</li>
+  </ol>
+</div>
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch07-llm.html"><span>上一讲</span>大语言模型与生成式 AI</a><a class="pn next" href="../notes/ch09-speech.html"><span>下一讲</span>语音识别与合成</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

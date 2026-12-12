@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算机视觉：卷积神经网络 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="卷积神经网络如何从图像中提取特征，以及分类、检测等典型任务。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="active">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 04 讲</div>
+        <h1>计算机视觉：卷积神经网络</h1>
+        <div class="tags"><span class="tag">计算机视觉</span><span class="tag">CNN</span><span class="tag">卷积</span><span class="tag">图像分类</span><span class="tag">目标检测</span><span class="tag">迁移学习</span></div>
+      </header>
+      <p>计算机视觉（Computer Vision, CV）让机器“看懂”图像与视频。卷积神经网络（CNN）是深度学习的标志性成果之一，极大推动了图像任务的进步。</p>
+
+<h2 id="图像在计算机里的表示">图像在计算机里的表示</h2>
+<p>一张彩色图像可以表示为高度 × 宽度 × 3 通道（RGB）的数字矩阵，每个像素是 0–255 的整数。直接把它展平成向量喂给全连接网络，会丢失空间结构、参数量也爆炸，因此需要更符合图像特点的结构——CNN。</p>
+
+<h2 id="卷积与池化">卷积与池化</h2>
+<ul>
+  <li><strong>卷积层：</strong>用一组可学习的“滤波器（卷积核）”在图像上滑动，提取边缘、纹理等局部特征；不同层的卷积核会学习到从低级到高级的特征。</li>
+  <li><strong>池化层：</strong>对局部区域做下采样（如取最大值），降低分辨率、减少计算量，并带来一定的平移不变性。</li>
+  <li><strong>全连接层：</strong>把学到的特征映射到最终分类结果。</li>
+</ul>
+<p>CNN 的三大设计思想是<strong>局部连接、权值共享、平移不变性</strong>，这三点让它既高效又适合图像。</p>
+
+<h2 id="经典网络结构">经典网络结构</h2>
+<ul>
+  <li><strong>LeNet：</strong>早期的手写数字识别网络，确立了卷积-池化-全连接的基本范式。</li>
+  <li><strong>AlexNet：</strong>2012 年 ImageNet 冠军，让深度学习一鸣惊人。</li>
+  <li><strong>VGG：</strong>用简单堆叠的小卷积核验证了“深度”的重要性。</li>
+  <li><strong>ResNet：</strong>引入残差连接，解决了深层网络难以训练的问题，把网络做到上百层。</li>
+</ul>
+
+<h2 id="从分类到检测与分割">从分类到检测与分割</h2>
+<ul>
+  <li><strong>图像分类：</strong>判断整张图是什么类别。</li>
+  <li><strong>目标检测：</strong>同时定位图中多个物体并分类（如 YOLO、Faster R-CNN）。</li>
+  <li><strong>图像分割：</strong>对每个像素做分类，区分前景与不同物体。</li>
+</ul>
+
+<h2 id="迁移学习-站在巨人的肩膀上">迁移学习：站在巨人的肩膀上</h2>
+<p>从头训练一个大型 CNN 需要海量数据和算力。更常见的做法是<strong>迁移学习</strong>：拿在 ImageNet 上预训练好的模型，用少量自己的数据做微调。这能显著降低数据需求、加速收敛，是应用落地中最实用的技巧之一。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>卷积的“权值共享”指的是什么？它为什么能大幅减少参数量？</li>
+    <li>目标检测和图像分类在“输出”上有什么本质区别？</li>
+    <li>什么情况下应该使用迁移学习，而不是从头训练？</li>
+  </ol>
+</div>
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch03-deep-learning.html"><span>上一讲</span>深度学习与神经网络</a><a class="pn next" href="../notes/ch05-sequence-models.html"><span>下一讲</span>序列模型与注意力机制</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

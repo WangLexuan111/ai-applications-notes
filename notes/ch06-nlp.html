@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然语言处理 · 人工智能应用 · 学习笔记</title>
+<meta name="description" content="让机器理解人类语言：从分词、词向量到文本分类与预训练模型。">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-logo">🤖</span><span class="brand-text">AI 应用笔记</span></a>
+  <button class="search-open" type="button" data-open-search><span class="search-glyph">🔍</span><span class="search-placeholder">搜索笔记内容…</span><kbd>/</kbd></button>
+</header>
+<div class="layout">
+  <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="目录">☰</button>
+  <aside class="sidebar"><nav class="side-nav">
+  <div class="nav-group"><a href="../index.html" class="">🏠 首页</a></div>
+  <div class="nav-group">
+    <div class="nav-title">课程笔记</div>
+    <a href="../notes/ch01-introduction.html" class="">01 · 课程导论：认识人工智能</a>
+<a href="../notes/ch02-machine-learning.html" class="">02 · 机器学习基础</a>
+<a href="../notes/ch03-deep-learning.html" class="">03 · 深度学习与神经网络</a>
+<a href="../notes/ch04-computer-vision.html" class="">04 · 计算机视觉：卷积神经网络</a>
+<a href="../notes/ch05-sequence-models.html" class="">05 · 序列模型与注意力机制</a>
+<a href="../notes/ch06-nlp.html" class="active">06 · 自然语言处理</a>
+<a href="../notes/ch07-llm.html" class="">07 · 大语言模型与生成式 AI</a>
+<a href="../notes/ch08-recommendation.html" class="">08 · 推荐系统</a>
+<a href="../notes/ch09-speech.html" class="">09 · 语音识别与合成</a>
+<a href="../notes/ch10-reinforcement-learning.html" class="">10 · 强化学习入门</a>
+<a href="../notes/ch11-engineering.html" class="">11 · AI 应用工程实践</a>
+<a href="../notes/ch12-responsible-ai.html" class="">12 · 负责任的人工智能</a>
+  </div>
+  <div class="nav-group"><a href="../questions.html" class="">❓ 问题与思考</a>
+<a href="../explore.html" class="">🧭 自由探索</a>
+<a href="../about.html" class="">ℹ️ 关于本站</a></div>
+</nav></aside>
+  <main class="content" data-page="note">
+    <article class="article">
+      <header class="page-head">
+        <div class="kicker">第 06 讲</div>
+        <h1>自然语言处理</h1>
+        <div class="tags"><span class="tag">自然语言处理</span><span class="tag">分词</span><span class="tag">词向量</span><span class="tag">文本分类</span><span class="tag">情感分析</span></div>
+      </header>
+      <p>自然语言处理（NLP）研究如何让计算机理解、生成和使用人类语言。语言充满歧义与灵活性，这使 NLP 成为最具挑战性也最贴近日常的 AI 方向之一。</p>
+
+<h2 id="常见任务">常见任务</h2>
+<ul>
+  <li><strong>文本分类：</strong>判断一段文本属于哪个类别（如垃圾邮件识别）。</li>
+  <li><strong>情感分析：</strong>判断文本的情绪倾向是正面、负面还是中性。</li>
+  <li><strong>命名实体识别：</strong>从文本中抽取人名、地名、机构名等实体。</li>
+  <li><strong>机器翻译、问答、摘要：</strong>更高阶的生成式任务。</li>
+</ul>
+
+<h2 id="中文分词与预处理">中文分词与预处理</h2>
+<p>英文天然有空格分词，中文则需要专门的<strong>分词</strong>步骤（如“南京市长江大桥”可以切分成不同结果，歧义很大）。预处理还包括去除噪声、归一化、去停用词等。分词的准确性会直接影响下游任务。</p>
+
+<h2 id="词向量-把词变成数字">词向量：把词变成数字</h2>
+<p>计算机处理的是数字，所以要把词表示成向量。经典方法 <strong>Word2Vec</strong> 通过“上下文相似的词，向量也相近”这一思想学习词向量。它的一个著名特性是：<code>国王 - 男人 + 女人 ≈ 女王</code>，说明向量空间里编码了语义关系。</p>
+
+<h2 id="文本分类与情感分析">文本分类与情感分析</h2>
+<p>传统流程是“分词 → 特征（如 TF-IDF 或词向量）→ 分类器（如逻辑回归、SVM）”。深度学习方法则用 CNN、LSTM 或 Transformer 直接对文本建模，自动学习特征。情感分析在舆情监控、商品评价分析中应用广泛。</p>
+
+<h2 id="预训练语言模型">预训练语言模型</h2>
+<p>以 BERT 为代表的预训练模型先在超大规模语料上“学语言”，再用少量数据微调到具体任务。其核心是<strong>先预训练、后微调</strong>的范式：预训练阶段学到了通用的语言知识，微调阶段只需少量标注数据就能获得很好的效果。</p>
+
+<div class="think-box">
+  <div class="think-title">思考题</div>
+  <ol>
+    <li>中文分词为什么比英文难？举一个会产生歧义的例子。</li>
+    <li>“词向量”为什么能捕捉语义关系？这种能力从何而来？</li>
+    <li>预训练 + 微调相比从头训练，优势在哪里？</li>
+  </ol>
+</div>
+
+
+      
+      <nav class="prev-next"><a class="pn prev" href="../notes/ch05-sequence-models.html"><span>上一讲</span>序列模型与注意力机制</a><a class="pn next" href="../notes/ch07-llm.html"><span>下一讲</span>大语言模型与生成式 AI</a></nav>
+    </article>
+  </main>
+</div>
+<script src="../js/search-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
